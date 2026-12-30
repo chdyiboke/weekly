@@ -54,7 +54,7 @@ Origin 包含了确切的源（domain/protocol/port），没有路径。
 
 它确保发送的跨源请求带有正确的 Origin。
 它检查响应中的许可 Access-Control-Allow-Origin，如果存在，则允许 JavaScript 访问响应，否则将失败并报错。
-![avatar](img/request-easy.png) 
+![avatar](../img/request-easy.png) 
 
 这是一个带有服务器许可的响应示例：
 ```
@@ -109,7 +109,7 @@ Access-Control-Expose-Headers: Content-Length,API-Key
 * Access-Control-Allow-Headers 必须具有一个允许的 header 列表。
 * 另外，header Access-Control-Max-Age 可以指定缓存此权限的秒数。因此，浏览器不是必须为满足给定权限的后续请求发送预检。
 
-![avatar](img/request-noeasy.png) 
+![avatar](../img/request-noeasy.png) 
 举个栗子：
 ```js
 let response = await fetch('https://site.com/service.json', {

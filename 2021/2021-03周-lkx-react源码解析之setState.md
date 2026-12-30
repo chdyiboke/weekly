@@ -90,7 +90,7 @@ render
 
 在说对象初始化之前先看下fiberNode的创建和fiberNode的结构
 
-<img src="img/setState/fiber.png" height="300" align=center />
+<img src="../img/setState/fiber.png" height="300" align=center />
 
 ```js
 function FiberNode(
@@ -141,16 +141,16 @@ function FiberNode(
 ```
 
 流程图：  
-<img src="img/setState/render.png" height="300" align=center />
+<img src="../img/setState/render.png" height="300" align=center />
 ### initializeUpdateQueue
 
-<img src="img/setState/initializeUpdateQueue.png" align=center />
+<img src="../img/setState/initializeUpdateQueue.png" align=center />
 
 ### performSyncWorkOnRoot
 真正的渲染入口
 performUnitOfWork 是 workLoopSync 和 workLoop 两个方法都会调用的方法，在其内部会调用 beginWork 方法，beginWork 方法会返回下一个要执行的任务（next），如果 next 为空表示已经遍历到叶子节点了，则调用 completeUnitOfWork 可以执行完成逻辑了
 ### updateClassComponent
-<img src="img/setState/updateClassComponent.png" height="300" align=center />
+<img src="../img/setState/updateClassComponent.png" height="300" align=center />
 
 memoizedState为null
 在进行workloop进行循环->
@@ -182,7 +182,7 @@ constructor(props) {
 ```
 instance对象如下图：
 
-<img src="img/setState/newctor.png" align=center />
+<img src="../img/setState/newctor.png" align=center />
 
 2. workInProgress.memoizedState值更新 instance.state
 3. adoptClassInstance(workInProgress, instance)  
@@ -218,7 +218,7 @@ const classComponentUpdater = {
 };
 ```
 ### mountClassInstance
-<img src="img/setState/mountClassInstance.png" height="500" align=center />
+<img src="../img/setState/mountClassInstance.png" height="500" align=center />
 
 ### updateClassInstance
 复用ClassComponent实例，更新props和state，调用生命周期API—componentWillMount()和componentDidMount() 和getSnapshotBeforeUpdate()，最终返回shouldUpdate:boolean
@@ -236,13 +236,13 @@ resetHasForceUpdateBeforeProcessing() 重置hasForceUpdate值为false
 
 ### resumeMountClassInstance
 该方法与updateClassInstance()逻辑类似，就不再赘述了，但注意下两者调用生命周期 API 的不同：
-<img src="img/setState/updateClassInstance.png" height = "200" align=center />
+<img src="../img/setState/updateClassInstance.png" height = "200" align=center />
 
 ### processUpdateQueue
-<img src="img/setState/processUpdateQueue.png" height = "400" align=center />
+<img src="../img/setState/processUpdateQueue.png" height = "400" align=center />
 
 ### getStateFromUpdate
-<img src="img/setState/getStateFromUpdate.png" height = "400" align=center />
+<img src="../img/setState/getStateFromUpdate.png" height = "400" align=center />
 
 ### finishClassComponent
 判断是否执行render()，并返回render下的第一个child
@@ -251,12 +251,12 @@ resetHasForceUpdateBeforeProcessing() 重置hasForceUpdate值为false
 ## setState流程
 
 流程概括如下：  
-<img src="img/setState/all.png" height = "300" align=center />
+<img src="../img/setState/all.png" height = "300" align=center />
 
 
-<img src="img/setState/setState.png" align=center />
+<img src="../img/setState/setState.png" align=center />
 
-<img src="img/setState/updater.png" align=center />
+<img src="../img/setState/updater.png" align=center />
 
 Component 在初始化的时候，如果 updater 没有传入，默认使用ReactNoopUpdateQueue 进行初始化。
 
@@ -275,7 +275,7 @@ ReactNoopUpdateQueue 主要起到一个在非生产版本中警告(warning)的�
 
 流程图：    
 
-<img src="img/setState/schedule-all.png" height = "500" align=center />
+<img src="../img/setState/schedule-all.png" height = "500" align=center />
 
 
 说明：
@@ -293,20 +293,20 @@ ReactNoopUpdateQueue 主要起到一个在非生产版本中警告(warning)的�
 
 需要注意的是如果是通过 react element 上绑定的事件函数里面调用的 setState 方法，会在执行 setState 方法之前设置 executionContext |= EventContext;，所以在 scheduleUpdateOnFiber 方法中会进入下图的分支。
 
-<img src="img/setState/scheduleUpdateOnFiber.png" height = "300" align=center />
+<img src="../img/setState/scheduleUpdateOnFiber.png" height = "300" align=center />
 
 并且在 setState 执行完之后才会调用 flushSyncCallbackQueue 执行更新，此时采用调用 performSyncWorkOnRoot
 
-<img src="img/setState/event.png" align=center />
+<img src="../img/setState/event.png" align=center />
 
 而如果不是通过事件机制调用的 setState 会立即执行 flushSyncCallbackQueue，就会立即 performSyncWorkOnRoot
-<img src="img/setState/scheduleUpdateOnFiber2.png" align=center />
+<img src="../img/setState/scheduleUpdateOnFiber2.png" align=center />
 
 
 #### ensureRootIsScheduled
 流程图：  
 
-<img src="img/setState/ensureRootIsScheduled.png" height = "500" align=center />
+<img src="../img/setState/ensureRootIsScheduled.png" height = "500" align=center />
 
 说明： 
 当前 root.callbackNode 是和新传入的任务优先级比较，如果优先级相等则return；复用之前的任务
@@ -324,7 +324,7 @@ ReactNoopUpdateQueue 主要起到一个在非生产版本中警告(warning)的�
 #### unstable_scheduleCallback
 流程图：  
 
-<img src="img/setState/unstable_scheduleCallback.png" height = "400" align=center />
+<img src="../img/setState/unstable_scheduleCallback.png" height = "400" align=center />
 
 ```js
   var expirationTime = startTime + timeout;  // 过期时间 = startTime + timeout
@@ -370,7 +370,7 @@ function workLoop(hasTimeRemaining, initialTime) {
 对于 scheduleSyncCallback 来说最终执行的scheduledHostCallback 就是 flushSyncCallbackQueueImpl
 这个方法中就是循环执行 syncQueue 数组中的任务
 
-<img src="img/setState/flushSyncCallbackQueueImpl.png" height = "400" align=center />
+<img src="../img/setState/flushSyncCallbackQueueImpl.png" height = "400" align=center />
 
 #### flushSyncCallbackQueue
 还记得最开始如果处于同步阶段并且 executionContext 为 NoContext 时调用flushSyncCallbackQueue 就会调用这个方法，这个方法首先去调用 Scheduler_cancelCallback 取消 immediateQueueCallbackNode，接着会执行 flushSyncCallbackQueueImpl 也就是上面那个方法，immediateQueueCallbackNode 的 callback 对应的就是 flushSyncCallbackQueueImpl，所以这个方法就是立即调用 flushSyncCallbackQueueImpl 去执行 syncQueue 中的回调任务而不是等待下一帧执行。
@@ -380,7 +380,7 @@ function workLoop(hasTimeRemaining, initialTime) {
 从 rootFiber 开始循环遍历 fiber 树的各个节点，对于每个节点会根据节点类型调用不同的更新方法，比如对于 class 组件会创建实例对象，调用 updateQueue 计算出新的 state，执行生命周期函数等，再比如对于 HostComponent 会给它的 children 创建 fiber 对象，当一侧子树遍历完成之后会开始执行完成操作，即创建对应 dom 节点并添加到父节点下以及设置父节点的 effect 链，然后遍历兄弟节点对兄弟节点也执行上述的更新操作，就这样将整棵树更新完成之后就可以进入下一阶段（commit phase）。
 
 #### 整体流程图
-<img src="img/setState/performSyncWorkOnRoot.png" height = "500" align=center />
+<img src="../img/setState/performSyncWorkOnRoot.png" height = "500" align=center />
 
 state值的更改就在render流程中，在render阶段执行到beginwork时
 
@@ -393,7 +393,7 @@ state值的更改就在render流程中，在render阶段执行到beginwork时
 阶段三：dom 操作完成之后还需要调用对应的生命周期函数，并且执行 updateQueue 中的 callback
 
 #### 流程图
-<img src="img/setState/commitRoot.png" height = "300" align=center />
+<img src="../img/setState/commitRoot.png" height = "300" align=center />
 
 #### commitLayoutEffects
 该方法是整个 commit 阶段最后一个循环执行的方法，内部主要调用方法 commitLayoutEffectOnFiber，内部是一个 switch 对于不同的节点进行不同的操作，和seState的callback相关的则是ClassComponent
@@ -455,18 +455,18 @@ setState的“异步”并不是说内部由异步代码实现，其实本身执
 6. setState的callback执行时机
 commit阶段
 
-![avatar](img/setState/sync.png)
+![avatar](../img/setState/sync.png)
 
 下面是针对合成事件、setTimeout/原生事件、钩子函数不同情况的流程图：
 
 1. 合成事件  
-<img src="img/setState/onclick.png" height = "400" align=center />
+<img src="../img/setState/onclick.png" height = "400" align=center />
 
 2. setTimeout/原生事件  
-<img src="img/setState/setTimeout:addEventListener.png" height = "400" align=center />  
+<img src="../img/setState/setTimeout:addEventListener.png" height = "400" align=center />  
 
 3. 钩子函数  
-<img src="img/setState/钩子函数.png" height = "400" align=center />
+<img src="../img/setState/钩子函数.png" height = "400" align=center />
 
 
 

@@ -4,7 +4,7 @@
 transform布局不会脱离文档流，也不改变文档流的大小和位置。
 
 首先是没有进行缩放的图
-<img src="img/scale1.png" align=center />
+<img src="../img/scale1.png" align=center />
 
 进行缩放后
 ```css
@@ -26,7 +26,7 @@ transform布局不会脱离文档流，也不改变文档流的大小和位置�
 <p id="m">Margo</p>
 ```
 
-<img src="img/scale2.png" align=center />
+<img src="../img/scale2.png" align=center />
 
 所以元素还是占据了定义时的大小
 
@@ -45,7 +45,7 @@ transform布局不会脱离文档流，也不改变文档流的大小和位置�
 * 实线: 为外层,代码中的div标签
 * 虚线: 为里层,对应代码中的p标签
 
-<img src="img/scale3.png" align=center />
+<img src="../img/scale3.png" align=center />
 
 
 假设最里层为300x500 缩放的值0.8，则缩放后的大小为240x400
@@ -83,4 +83,4 @@ transform布局不会脱离文档流，也不改变文档流的大小和位置�
 </div>
 ```
 
-<img src="img/scale5.png" align=center />
+<img src="../img/scale5.png" align=center />

@@ -328,7 +328,7 @@ useLayoutEffect：可以使用它来读取 DOM 布局并同步触发重渲染。
 
 当render阶段完成后，意味着在内存中构建的workInProgress树所有更新工作已经完成，这包括树中fiber节点的更新、diff、effectTag的标记、effectList的收集。此时workInProgress树的完整形态如下：
 
-![img](./img/cy-commit1.png)
+![img](../img/cy-commit1.png)
 
 current树和workInProgress树
 
@@ -550,7 +550,7 @@ function commitRoot() {
 
 3、effectList 是什么样子的？
 
-![img](./img/cy-commit2.png)
+![img](../img/cy-commit2.png)
 
 上面是fiber更新的effect链表。要将这些节点应用到DOM上却不会循环整棵树，而是通过循环effectList这个链表来实现，这样保证了只针对有变化的节点做工作。
 
@@ -565,7 +565,7 @@ updateQueue.lastEffect ==》next==》next==》next。（环形，如下图）
 
 fiber.updateQueue.lastEffect？fiber是指哪个？和state一样，组件fiber
 
-![img](./img/cy-commit3.png)
+![img](../img/cy-commit3.png)
 
 
 
